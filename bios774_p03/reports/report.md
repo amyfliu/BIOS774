@@ -9,7 +9,7 @@ output: pdf_document
 
 ## 1. System Architecture Overview
 
-Biomedical studies increasingly measure the same sample in several ways: a cell's RNA *and* its chromatin, a scan *and* its caption. Which preprocessing suits each modality, whether to fuse or align them, whether to train an encoder or reuse a pretrained one, and whether the second modality helps at all depend on both the data and the user's goal. This project builds an AI agent that makes these decisions itself: given a multimodal dataset and a plain-language objective, a large language model (LLM) inspects each modality, interprets the objective, chooses preprocessing, fusion strategy, encoders and training objective, trains, evaluates against baselines, runs the requested downstream analyses, recommends a representation and writes the report. The design keeps the two-layer structure of Projects 1 and 2 (Figure 1).
+Biomedical studies increasingly measure the same sample in several ways: a cell's RNA *and* its chromatin, a scan *and* its caption. Which preprocessing suits each modality, whether to fuse or align them, whether to train an encoder or reuse a pretrained one, and whether the second modality helps at all depend on both the data and the user's goal. This project builds an AI agent that makes these decisions itself: given a multimodal dataset and a plain-language objective, a large language model (LLM) inspects each modality, interprets the user objective, chooses preprocessing, fusion strategy, encoders and training objective, trains, evaluates against baselines, runs the requested downstream analyses, recommends a representation and writes the report. The design is similar to the two-layer structure of Projects 1 and 2 (Figure 1).
 
 ![Agent architecture. One command starts the agent with a dataset, an objective and a training budget. The agent reads `AGENTS.md` and the skill for each step, calls the tools, reads their results, chooses models on validation data and iterates (at most three times) before reporting test results from its decision log.](architecture.png){width="92%"}
 
@@ -23,7 +23,7 @@ Four rules keep the system honest and reusable: (1) the agent may never edit `to
 
 ## 2. Agent Decision-Making
 
-**Interpret the objective.** The objective skill maps the user's wording to downstream tasks and their headline metrics: "identify cell types" → a linear classifier on the embedding (balanced accuracy); "retrieve the matching caption" → cross-modal retrieval (recall@k); "predict one modality from the other" → regression from one modality's embedding to the other's features. It also fixes a **label policy**: labels are a yardstick first and are used for training (supervised contrastive learning) only if the objective allows it. It checks *how* the labels were made (PBMC labels were predicted from RNA alone, which caps what ATAC can add) and whether a label can be read off the text (a classifier on caption words alone predicts ROCOv2's imaging modality with 0.91 balanced accuracy, so classification is judged from the image side). 
+**Interpret the objective.** The objective skill maps the user's wording to downstream tasks and their headline metrics: "identify cell types" → a linear classifier on the embedding (balanced accuracy); "retrieve the matching caption" → cross-modal retrieval ([recall\@k](mailto:recall@k){.email}); "predict one modality from the other" → regression from one modality's embedding to the other's features. It also fixes a **label policy**: labels are a yardstick first and are used for training (supervised contrastive learning) only if the objective allows it. It checks *how* the labels were made (PBMC labels were predicted from RNA alone, which caps what ATAC can add) and whether a label can be read off the text (a classifier on caption words alone predicts ROCOv2's imaging modality with 0.91 balanced accuracy, so classification is judged from the image side).
 
 **Preprocess from evidence.** The preprocessing skill decides from the profile, not from the modality's name. Overdispersed counts spread over many values (RNA-like) get library-size normalisation, log1p, 2,000 variable features and PCA; near-binary sparse counts (ATAC-like: in PBMC, 72% of non-zero peak counts are at most 2 because 10x counts both ends of each fragment) get TF-IDF and latent semantic indexing, and the first component is dropped only if it tracks sequencing depth (it did: r = 0.86). Images and captions use a pretrained encoder when its training data match the domain (BiomedCLIP for biomedical figures), with deliberately simple baselines (32×32 pixels; word TF-IDF) to show what pretraining buys.
 
@@ -37,14 +37,14 @@ Four rules keep the system honest and reusable: (1) the agent may never edit `to
 
 **Language model.** Claude Sonnet 5.5, run non-interactively through Claude Code (`claude -p`) by `run_agent.sh`. It makes every analytical decision and writes the generated reports, using only shell and file tools.
 
-**Representation learning** is implemented in PyTorch: per-modality linear, MLP or residual-adapter encoders trained with CLIP-style InfoNCE (learnable temperature), VICReg, supervised contrastive + InfoNCE, or SimCLR (feature masking and noise as augmentations). **Pretrained model:** BiomedCLIP (ViT-B/16 image encoder and PubMedBERT text encoder, pretrained on PubMed Central figure–caption pairs) through OpenCLIP, used frozen as a zero-shot baseline and as the starting point for fine-tuning. **Evaluation** uses scikit-learn (logistic-regression probes, k-NN, k-means, ridge regression for cross-modal prediction) and paired bootstrap intervals. **Data preparation:** `scanpy`, CellTypist immune reference models (PBMC cell-type labels) and Pillow. Everything runs on an Apple-silicon laptop GPU; one agent run took about 5 minutes and US$0.50.
+**Representation learning** is implemented in PyTorch: per-modality linear, MLP or residual-adapter encoders trained with CLIP-style InfoNCE (learnable temperature), VICReg, supervised contrastive + InfoNCE, or SimCLR (feature masking and noise as augmentations). **Pretrained model:** BiomedCLIP (ViT-B/16 image encoder and PubMedBERT text encoder, pretrained on PubMed Central figure–caption pairs) through OpenCLIP, used frozen as a zero-shot baseline and as the starting point for fine-tuning. **Evaluation** uses scikit-learn (logistic-regression probes, k-NN, k-means, ridge regression for cross-modal prediction) and paired bootstrap intervals. **Data preparation:** `scanpy`, CellTypist immune reference models (PBMC cell-type labels) and Pillow. Everything runs on an Apple-silicon laptop GPU; one agent run took about 5 minutes and US\$0.50.
 
 ## 4. Experimental Results
 
 *(Full decision logs, metrics, training curves and commands: `generated_report_1` and `generated_report_2`.)*
 
-|  | Report 1: PBMC Multiome | Report 2: ROCOv2 |
-|:-----------------|:-----------------|:-----------------|
+|   | Report 1: PBMC Multiome | Report 2: ROCOv2 |
+|:-----------------------|:-----------------------|:-----------------------|
 | Data | 10,405 cells; RNA (25,598 genes) + ATAC (111,698 peaks) | 24,000 radiology figures + captions |
 | Objective | Identify cell types; predict each modality from the other | Caption-to-image and image-to-caption retrieval; modality from the image |
 | Method chosen | CLIP-style contrastive (VICReg alternative) | Adapter fine-tuning of BiomedCLIP (MLP heads alternative) |
@@ -66,17 +66,17 @@ Four rules keep the system honest and reusable: (1) the agent may never edit `to
 
 **Strengths.** The system is autonomous from one command: given a dataset, an objective and a budget, it decides how to preprocess, combine, train and judge, and the same skills led to different choices for the right reasons: different preprocessing for two count modalities, alignment learned from scratch for cells but a pretrained foundation model for figures, and verdicts of "helps" vs "enables, but training adds nothing". Its evaluation resists over-optimism: every learned model must beat single-modality, early-fusion and zero-shot baselines; comparisons use paired intervals; model choice uses validation data only; and the agent reached negative conclusions ("RNA→ATAC prediction is weak", "fine-tuning adds nothing") and reported them plainly. Every number traces to a file, each report ends with the commands to reproduce it, and three runs of PBMC gave identical test numbers. A new dataset needs only a `prepare.py` that writes the common format.
 
-**Limitations.** (1) *Scope*: modalities must be counts, images or text (clinical tables would need a new kind); learned methods align exactly two paired modalities; BiomedCLIP is the only pretrained encoder; robustness was shown on two datasets only. (2) *Yardsticks*: PBMC labels were predicted from RNA; ROCOv2 scores may be inflated by pretraining overlap; tiny classes (2–13 test samples) cannot be judged. (3) *Statistics*: one seed per configuration, so close differences (CLIP vs early fusion) may shift. (4) *The agent*: LLM decisions are not fully repeatable (two ROCOv2 runs labelled the same evidence "enables" and "no measurable gain"), and conclusions are only as good as the tools — reviewing early reports exposed two tool flaws (unpaired intervals; an adapter that could not keep its start), since fixed.
+**Limitations.** (1) *Scope*: modalities must be counts, images or text (clinical tables would need a new kind); learned methods align exactly two paired modalities; BiomedCLIP is the only pretrained encoder; robustness was shown on two datasets only. (2) *Yardsticks*: PBMC labels were predicted from RNA; ROCOv2 scores may be inflated by pretraining overlap; tiny classes (2–13 test samples) cannot be judged. (3) *Statistics*: one seed per configuration, so close differences (CLIP vs early fusion) may shift. (4) *The agent*: LLM decisions are not fully repeatable and conclusions are only as good as the tools.
 
 ## References
 
-- Chen T. et al. (2020). A simple framework for contrastive learning of visual representations (SimCLR). *ICML*.
-- Bardes A., Ponce J., LeCun Y. (2022). VICReg: Variance-invariance-covariance regularization for self-supervised learning. *ICLR*.
-- Khosla P. et al. (2020). Supervised contrastive learning. *NeurIPS*.
-- Radford A. et al. (2021). Learning transferable visual models from natural language supervision (CLIP). *ICML*.
-- Zhang S. et al. (2023). BiomedCLIP: a multimodal biomedical foundation model pretrained from fifteen million scientific image-text pairs. *arXiv:2303.00915*.
-- Rückert J. et al. (2024). ROCOv2: Radiology Objects in COntext version 2. *Scientific Data* 11:688.
-- Domínguez Conde C. et al. (2022). Cross-tissue immune cell analysis reveals tissue-specific features in humans (CellTypist). *Science* 376:eabl5197.
-- Wang T., Isola P. (2020). Understanding contrastive representation learning through alignment and uniformity on the hypersphere. *ICML*.
-- Liang W. et al. (2022). Mind the gap: understanding the modality gap in multi-modal contrastive representation learning. *NeurIPS*.
-- 10x Genomics (2021). 10k Human PBMCs, Multiome v1.0, Chromium X (Cell Ranger ARC 2.0.0). Public dataset.
+-   Chen T. et al. (2020). A simple framework for contrastive learning of visual representations (SimCLR). *ICML*.
+-   Bardes A., Ponce J., LeCun Y. (2022). VICReg: Variance-invariance-covariance regularization for self-supervised learning. *ICLR*.
+-   Khosla P. et al. (2020). Supervised contrastive learning. *NeurIPS*.
+-   Radford A. et al. (2021). Learning transferable visual models from natural language supervision (CLIP). *ICML*.
+-   Zhang S. et al. (2023). BiomedCLIP: a multimodal biomedical foundation model pretrained from fifteen million scientific image-text pairs. *arXiv:2303.00915*.
+-   Rückert J. et al. (2024). ROCOv2: Radiology Objects in COntext version 2. *Scientific Data* 11:688.
+-   Domínguez Conde C. et al. (2022). Cross-tissue immune cell analysis reveals tissue-specific features in humans (CellTypist). *Science* 376:eabl5197.
+-   Wang T., Isola P. (2020). Understanding contrastive representation learning through alignment and uniformity on the hypersphere. *ICML*.
+-   Liang W. et al. (2022). Mind the gap: understanding the modality gap in multi-modal contrastive representation learning. *NeurIPS*.
+-   10x Genomics (2021). 10k Human PBMCs, Multiome v1.0, Chromium X (Cell Ranger ARC 2.0.0). Public dataset.
