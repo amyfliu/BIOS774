@@ -1,9 +1,3 @@
----
-editor_options: 
-  markdown: 
-    wrap: 72
----
-
 # Building an AI Agent for Multimodal Representation Learning (BIOS 774, Project 3)
 
 Given **a multimodal dataset and a user objective**, an AI agent
