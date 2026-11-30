@@ -1,0 +1,468 @@
+{
+  "inputs": [
+    "atac:tfidf_lsi50_drop1"
+  ],
+  "description": "atac",
+  "method": "leiden",
+  "resolutions": {
+    "0.3": {
+      "n_clusters": 10,
+      "smallest_cluster": 66,
+      "ari_label": 0.3789,
+      "nmi_label": 0.5965,
+      "ari_label_fine": 0.4758,
+      "nmi_label_fine": 0.5973,
+      "silhouette": 0.1704,
+      "stability_ari_mean": 0.7775,
+      "stability_ari_min": 0.671,
+      "technical": {
+        "n_counts_rna": {
+          "eta2": 0.2028,
+          "clusters_far_from_median": [
+            7
+          ]
+        },
+        "n_genes_rna": {
+          "eta2": 0.2348,
+          "clusters_far_from_median": [
+            7
+          ]
+        },
+        "pct_mt": {
+          "eta2": 0.1381,
+          "clusters_far_from_median": []
+        },
+        "n_counts_atac": {
+          "eta2": 0.1122,
+          "clusters_far_from_median": [
+            9
+          ]
+        },
+        "n_peaks_atac": {
+          "eta2": 0.1888,
+          "clusters_far_from_median": []
+        }
+      },
+      "composition": [
+        {
+          "cluster": 0,
+          "size": 2695,
+          "majority": "Monocytes",
+          "purity": 0.9814,
+          "second": "T cells"
+        },
+        {
+          "cluster": 1,
+          "size": 2197,
+          "majority": "T cells",
+          "purity": 0.9813,
+          "second": "Monocytes"
+        },
+        {
+          "cluster": 2,
+          "size": 1782,
+          "majority": "T cells",
+          "purity": 0.9882,
+          "second": "Monocytes"
+        },
+        {
+          "cluster": 3,
+          "size": 1290,
+          "majority": "T cells",
+          "purity": 0.9543,
+          "second": "ILC"
+        },
+        {
+          "cluster": 4,
+          "size": 729,
+          "majority": "T cells",
+          "purity": 0.9835,
+          "second": "Monocytes"
+        },
+        {
+          "cluster": 5,
+          "size": 677,
+          "majority": "ILC",
+          "purity": 0.7947,
+          "second": "T cells"
+        },
+        {
+          "cluster": 6,
+          "size": 573,
+          "majority": "B cells",
+          "purity": 0.925,
+          "second": "Plasma cells"
+        },
+        {
+          "cluster": 7,
+          "size": 200,
+          "majority": "DC",
+          "purity": 0.645,
+          "second": "pDC"
+        },
+        {
+          "cluster": 8,
+          "size": 196,
+          "majority": "T cells",
+          "purity": 0.9337,
+          "second": "Monocytes"
+        },
+        {
+          "cluster": 9,
+          "size": 66,
+          "majority": "T cells",
+          "purity": 0.6061,
+          "second": "Monocytes"
+        }
+      ]
+    },
+    "0.8": {
+      "n_clusters": 15,
+      "smallest_cluster": 39,
+      "ari_label": 0.2466,
+      "nmi_label": 0.5404,
+      "ari_label_fine": 0.3436,
+      "nmi_label_fine": 0.5744,
+      "silhouette": 0.1832,
+      "stability_ari_mean": 0.7581,
+      "stability_ari_min": 0.738,
+      "technical": {
+        "n_counts_rna": {
+          "eta2": 0.3059,
+          "clusters_far_from_median": [
+            11,
+            14
+          ]
+        },
+        "n_genes_rna": {
+          "eta2": 0.2827,
+          "clusters_far_from_median": [
+            10,
+            11,
+            14
+          ]
+        },
+        "pct_mt": {
+          "eta2": 0.1543,
+          "clusters_far_from_median": []
+        },
+        "n_counts_atac": {
+          "eta2": 0.1379,
+          "clusters_far_from_median": [
+            12
+          ]
+        },
+        "n_peaks_atac": {
+          "eta2": 0.2149,
+          "clusters_far_from_median": []
+        }
+      },
+      "composition": [
+        {
+          "cluster": 0,
+          "size": 1664,
+          "majority": "Monocytes",
+          "purity": 0.9778,
+          "second": "T cells"
+        },
+        {
+          "cluster": 1,
+          "size": 1538,
+          "majority": "T cells",
+          "purity": 0.9798,
+          "second": "Monocytes"
+        },
+        {
+          "cluster": 2,
+          "size": 1432,
+          "majority": "T cells",
+          "purity": 0.9763,
+          "second": "Megakaryocyte precursor"
+        },
+        {
+          "cluster": 3,
+          "size": 1157,
+          "majority": "T cells",
+          "purity": 0.9931,
+          "second": "Monocytes"
+        },
+        {
+          "cluster": 4,
+          "size": 1139,
+          "majority": "T cells",
+          "purity": 0.9684,
+          "second": "Monocytes"
+        },
+        {
+          "cluster": 5,
+          "size": 765,
+          "majority": "T cells",
+          "purity": 0.983,
+          "second": "Monocytes"
+        },
+        {
+          "cluster": 6,
+          "size": 703,
+          "majority": "Monocytes",
+          "purity": 0.9858,
+          "second": "T cells"
+        },
+        {
+          "cluster": 7,
+          "size": 680,
+          "majority": "ILC",
+          "purity": 0.7912,
+          "second": "T cells"
+        },
+        {
+          "cluster": 8,
+          "size": 535,
+          "majority": "B cells",
+          "purity": 0.9925,
+          "second": "T cells"
+        },
+        {
+          "cluster": 9,
+          "size": 318,
+          "majority": "Monocytes",
+          "purity": 0.9937,
+          "second": "T cells"
+        },
+        {
+          "cluster": 10,
+          "size": 162,
+          "majority": "T cells",
+          "purity": 0.858,
+          "second": "ILC"
+        },
+        {
+          "cluster": 11,
+          "size": 156,
+          "majority": "DC",
+          "purity": 0.8205,
+          "second": "Monocytes"
+        },
+        {
+          "cluster": 12,
+          "size": 67,
+          "majority": "T cells",
+          "purity": 0.597,
+          "second": "Monocytes"
+        },
+        {
+          "cluster": 13,
+          "size": 50,
+          "majority": "pDC",
+          "purity": 0.94,
+          "second": "DC"
+        },
+        {
+          "cluster": 14,
+          "size": 39,
+          "majority": "Plasma cells",
+          "purity": 1.0,
+          "second": null
+        }
+      ]
+    },
+    "1.5": {
+      "n_clusters": 22,
+      "smallest_cluster": 16,
+      "ari_label": 0.1685,
+      "nmi_label": 0.4829,
+      "ari_label_fine": 0.3069,
+      "nmi_label_fine": 0.5566,
+      "silhouette": 0.1993,
+      "stability_ari_mean": 0.8195,
+      "stability_ari_min": 0.7898,
+      "technical": {
+        "n_counts_rna": {
+          "eta2": 0.2992,
+          "clusters_far_from_median": [
+            17,
+            18
+          ]
+        },
+        "n_genes_rna": {
+          "eta2": 0.321,
+          "clusters_far_from_median": [
+            15,
+            16,
+            17
+          ]
+        },
+        "pct_mt": {
+          "eta2": 0.1771,
+          "clusters_far_from_median": []
+        },
+        "n_counts_atac": {
+          "eta2": 0.1911,
+          "clusters_far_from_median": [
+            19
+          ]
+        },
+        "n_peaks_atac": {
+          "eta2": 0.286,
+          "clusters_far_from_median": []
+        }
+      },
+      "composition": [
+        {
+          "cluster": 0,
+          "size": 1521,
+          "majority": "Monocytes",
+          "purity": 0.9783,
+          "second": "T cells"
+        },
+        {
+          "cluster": 1,
+          "size": 1082,
+          "majority": "T cells",
+          "purity": 0.9935,
+          "second": "Monocytes"
+        },
+        {
+          "cluster": 2,
+          "size": 912,
+          "majority": "T cells",
+          "purity": 0.9825,
+          "second": "Monocytes"
+        },
+        {
+          "cluster": 3,
+          "size": 818,
+          "majority": "Monocytes",
+          "purity": 0.9878,
+          "second": "T cells"
+        },
+        {
+          "cluster": 4,
+          "size": 647,
+          "majority": "T cells",
+          "purity": 0.9845,
+          "second": "Monocytes"
+        },
+        {
+          "cluster": 5,
+          "size": 620,
+          "majority": "T cells",
+          "purity": 0.979,
+          "second": "Monocytes"
+        },
+        {
+          "cluster": 6,
+          "size": 603,
+          "majority": "T cells",
+          "purity": 0.9884,
+          "second": "Monocytes"
+        },
+        {
+          "cluster": 7,
+          "size": 593,
+          "majority": "T cells",
+          "purity": 0.9528,
+          "second": "Monocytes"
+        },
+        {
+          "cluster": 8,
+          "size": 546,
+          "majority": "T cells",
+          "purity": 0.978,
+          "second": "Monocytes"
+        },
+        {
+          "cluster": 9,
+          "size": 491,
+          "majority": "B cells",
+          "purity": 0.9919,
+          "second": "T cells"
+        },
+        {
+          "cluster": 10,
+          "size": 476,
+          "majority": "ILC",
+          "purity": 0.8739,
+          "second": "T cells"
+        },
+        {
+          "cluster": 11,
+          "size": 468,
+          "majority": "T cells",
+          "purity": 0.9936,
+          "second": "Monocytes"
+        },
+        {
+          "cluster": 12,
+          "size": 338,
+          "majority": "T cells",
+          "purity": 0.9941,
+          "second": "Monocytes"
+        },
+        {
+          "cluster": 13,
+          "size": 331,
+          "majority": "Monocytes",
+          "purity": 0.9909,
+          "second": "T cells"
+        },
+        {
+          "cluster": 14,
+          "size": 206,
+          "majority": "T cells",
+          "purity": 0.932,
+          "second": "Monocytes"
+        },
+        {
+          "cluster": 15,
+          "size": 202,
+          "majority": "ILC",
+          "purity": 0.604,
+          "second": "T cells"
+        },
+        {
+          "cluster": 16,
+          "size": 170,
+          "majority": "T cells",
+          "purity": 0.8647,
+          "second": "ILC"
+        },
+        {
+          "cluster": 17,
+          "size": 162,
+          "majority": "DC",
+          "purity": 0.7963,
+          "second": "Monocytes"
+        },
+        {
+          "cluster": 18,
+          "size": 86,
+          "majority": "B cells",
+          "purity": 0.5465,
+          "second": "Plasma cells"
+        },
+        {
+          "cluster": 19,
+          "size": 67,
+          "majority": "T cells",
+          "purity": 0.597,
+          "second": "Monocytes"
+        },
+        {
+          "cluster": 20,
+          "size": 50,
+          "majority": "pDC",
+          "purity": 0.94,
+          "second": "DC"
+        },
+        {
+          "cluster": 21,
+          "size": 16,
+          "majority": "Megakaryocyte precursor",
+          "purity": 0.9375,
+          "second": "T cells"
+        }
+      ]
+    }
+  },
+  "plot_resolution": 0.8
+}

@@ -1,0 +1,210 @@
+{
+  "thresholds": {
+    "features_per_sample_high": 1.0,
+    "missing_fraction_flag": 0.05,
+    "imbalance_ratio_high": 20.0,
+    "imbalance_ratio_medium": 5.0,
+    "rare_class_train": 30,
+    "rare_class_test": 20,
+    "low_conf_fraction_flag": 0.1,
+    "knn_disagreement_flag": 0.15,
+    "split_tv_flag": 0.1,
+    "technical_r2_high": 0.3,
+    "technical_r2_medium": 0.1,
+    "batch_mixing_flag": 1.5,
+    "shortcut_literal_flag": 0.3,
+    "shortcut_accuracy_flag": 0.9,
+    "agreement_low": 2.0
+  },
+  "size": {
+    "n_samples": 24000,
+    "splits": {
+      "train": 20000,
+      "val": 2000,
+      "test": 2000
+    },
+    "raw_features": {
+      "image": null,
+      "text": 17499
+    }
+  },
+  "missing": {
+    "obs_columns": {},
+    "empty_modality_entries": {
+      "image": 0.0,
+      "text": 0.0
+    }
+  },
+  "duplicates": {
+    "duplicate_ids": 0,
+    "text_duplicate_fraction": 0.005792,
+    "text_test_texts_also_in_train": 0.0025
+  },
+  "labels": {
+    "label": {
+      "n_classes": 6,
+      "train_counts": {
+        "Angiography": 1263,
+        "CT": 6998,
+        "MRI": 3299,
+        "PET": 113,
+        "Ultrasound": 2746,
+        "X-ray": 5581
+      },
+      "test_counts": {
+        "Angiography": 82,
+        "CT": 717,
+        "MRI": 301,
+        "PET": 13,
+        "Ultrasound": 322,
+        "X-ray": 565
+      },
+      "imbalance_ratio": 61.93,
+      "rare_classes_train": [],
+      "rare_classes_test": {
+        "PET": 13
+      },
+      "train_test_tv": 0.0366
+    }
+  },
+  "technical": {
+    "image:biomedclip": {
+      "pc_explained_variance_top10": 0.4467,
+      "covariates": {
+        "text_length_words": {
+          "r2_top10_pcs": 0.1036,
+          "abs_corr_pc1": 0.07626,
+          "r2_label_only": 0.02259,
+          "r2_beyond_label": 0.08731
+        }
+      }
+    },
+    "text:biomedclip": {
+      "pc_explained_variance_top10": 0.3993,
+      "covariates": {
+        "text_length_words": {
+          "r2_top10_pcs": 0.2836,
+          "abs_corr_pc1": 0.4351,
+          "r2_label_only": 0.02259,
+          "r2_beyond_label": 0.2687
+        }
+      }
+    }
+  },
+  "batch": {},
+  "signal": {
+    "image:biomedclip": {
+      "label": {
+        "val_balanced_accuracy": 0.9665,
+        "chance": 0.1667
+      }
+    },
+    "text:biomedclip": {
+      "label": {
+        "val_balanced_accuracy": 0.9534,
+        "chance": 0.1667
+      }
+    }
+  },
+  "knn_label_disagreement": {
+    "image:biomedclip": {
+      "label": 0.04083
+    },
+    "text:biomedclip": {
+      "label": 0.0775
+    }
+  },
+  "modality_agreement": {
+    "image:biomedclip vs text:biomedclip": {
+      "knn_jaccard": 0.1052,
+      "random": 0.001252
+    }
+  },
+  "checks": [
+    {
+      "challenge": "class_imbalance",
+      "severity": "high",
+      "message": "label: largest/smallest class = 62x; 0 classes with < 30 train samples; rarest test classes {'PET': 13}",
+      "evidence": {
+        "label": "label",
+        "ratio": 61.93,
+        "rare_classes": [],
+        "rare_test": {
+          "PET": 13
+        }
+      }
+    },
+    {
+      "challenge": "text_shortcut",
+      "severity": "high",
+      "message": "text reveals label: 42% of texts name it literally, words alone give 91% balanced accuracy - text cannot be an honest input for predicting label if text is unavailable at use time",
+      "evidence": {
+        "modality": "text",
+        "label": "label",
+        "literal": 0.4189,
+        "words_alone": 0.9143
+      }
+    },
+    {
+      "challenge": "technical_covariate",
+      "severity": "medium",
+      "message": "text:biomedclip: 'text_length_words' explains 28% of its variation in the top 10 PCs (|corr| with PC1 0.44); 2% is explained by label alone, and adding the PCs to label raises R\u00b2 by a further 27% - structure may partly reflect this covariate",
+      "evidence": {
+        "features": "text:biomedclip",
+        "covariate": "text_length_words",
+        "r2_top10_pcs": 0.2836,
+        "abs_corr_pc1": 0.4351,
+        "r2_label_only": 0.02259,
+        "r2_beyond_label": 0.2687
+      }
+    },
+    {
+      "challenge": "modality_agreement",
+      "severity": "low",
+      "message": "image:biomedclip vs text:biomedclip: neighbourhoods overlap 0.105 (random 0.0013, 84x) - modalities share local structure",
+      "evidence": {
+        "pair": "image:biomedclip vs text:biomedclip",
+        "jaccard": 0.1052,
+        "random": 0.001252
+      }
+    },
+    {
+      "challenge": "batch_effect",
+      "severity": "unknown",
+      "message": "no batch / donor / site column in the metadata - batch effects cannot be tested directly; technical covariates are checked instead",
+      "evidence": {
+        "candidate_columns": []
+      }
+    },
+    {
+      "challenge": "signal",
+      "severity": "info",
+      "message": "image:biomedclip: label val balanced accuracy 0.97 (chance 0.17)",
+      "evidence": {
+        "features": "image:biomedclip",
+        "label": "label",
+        "val_balanced_accuracy": 0.9665,
+        "chance": 0.1667
+      }
+    },
+    {
+      "challenge": "signal",
+      "severity": "info",
+      "message": "text:biomedclip: label val balanced accuracy 0.95 (chance 0.17)",
+      "evidence": {
+        "features": "text:biomedclip",
+        "label": "label",
+        "val_balanced_accuracy": 0.9534,
+        "chance": 0.1667
+      }
+    },
+    {
+      "challenge": "missing_values",
+      "severity": "none",
+      "message": "no missing values or empty modality entries found",
+      "evidence": {
+        "max_column_missing": 0.0
+      }
+    }
+  ]
+}

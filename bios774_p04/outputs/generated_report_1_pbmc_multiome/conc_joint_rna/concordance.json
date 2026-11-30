@@ -1,0 +1,113 @@
+{
+  "a": "outputs/generated_report_1_pbmc_multiome/joint_clusters/clusters.csv:res_0.8",
+  "b": "outputs/generated_report_1_pbmc_multiome/rna_clusters/clusters.csv:res_0.8",
+  "names": [
+    "Joint",
+    "RNA"
+  ],
+  "ari": 0.6033,
+  "nmi": 0.7115,
+  "groups_a": [
+    {
+      "group": "c0",
+      "size": 2603,
+      "best_match": "c3",
+      "jaccard": 0.4762,
+      "fraction_in_best_match": 0.496,
+      "status": "partial"
+    },
+    {
+      "group": "c1",
+      "size": 2266,
+      "best_match": "c0",
+      "jaccard": 0.9256,
+      "fraction_in_best_match": 0.9779,
+      "status": "supported"
+    },
+    {
+      "group": "c10",
+      "size": 51,
+      "best_match": "c9",
+      "jaccard": 0.1992,
+      "fraction_in_best_match": 1.0,
+      "status": "not supported"
+    },
+    {
+      "group": "c11",
+      "size": 46,
+      "best_match": "c10",
+      "jaccard": 0.8958,
+      "fraction_in_best_match": 0.9348,
+      "status": "supported"
+    },
+    {
+      "group": "c2",
+      "size": 2048,
+      "best_match": "c1",
+      "jaccard": 0.4287,
+      "fraction_in_best_match": 0.6152,
+      "status": "partial"
+    },
+    {
+      "group": "c3",
+      "size": 1091,
+      "best_match": "c2",
+      "jaccard": 0.6491,
+      "fraction_in_best_match": 0.9157,
+      "status": "supported"
+    },
+    {
+      "group": "c4",
+      "size": 723,
+      "best_match": "c4",
+      "jaccard": 0.7313,
+      "fraction_in_best_match": 0.8396,
+      "status": "supported"
+    },
+    {
+      "group": "c5",
+      "size": 542,
+      "best_match": "c6",
+      "jaccard": 0.9679,
+      "fraction_in_best_match": 1.0,
+      "status": "supported"
+    },
+    {
+      "group": "c6",
+      "size": 471,
+      "best_match": "c7",
+      "jaccard": 0.8609,
+      "fraction_in_best_match": 0.9066,
+      "status": "supported"
+    },
+    {
+      "group": "c7",
+      "size": 334,
+      "best_match": "c8",
+      "jaccard": 0.894,
+      "fraction_in_best_match": 0.9341,
+      "status": "supported"
+    },
+    {
+      "group": "c8",
+      "size": 157,
+      "best_match": "c9",
+      "jaccard": 0.3906,
+      "fraction_in_best_match": 0.7389,
+      "status": "partial"
+    },
+    {
+      "group": "c9",
+      "size": 73,
+      "best_match": "c9",
+      "jaccard": 0.04114,
+      "fraction_in_best_match": 0.1781,
+      "status": "not supported"
+    }
+  ],
+  "summary": {
+    "supported": 7,
+    "partial": 3,
+    "not supported": 2
+  }
+}

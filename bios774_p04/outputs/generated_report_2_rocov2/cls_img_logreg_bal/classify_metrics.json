@@ -1,0 +1,196 @@
+{
+  "label": "label",
+  "inputs": [
+    "image:biomedclip"
+  ],
+  "description": "image",
+  "model": "logreg",
+  "class_weight": "balanced",
+  "split": "val",
+  "n_train": 20000,
+  "n_eval": 2000,
+  "selection_metric": "balanced_accuracy",
+  "selection_val_scores": {
+    "0.01": 0.9735,
+    "0.1": 0.9723,
+    "1.0": 0.9678,
+    "10.0": 0.9671
+  },
+  "chosen_hyperparameter": 0.01,
+  "accuracy": 0.957,
+  "accuracy_ci": [
+    0.9485,
+    0.9655
+  ],
+  "balanced_accuracy": 0.9735,
+  "balanced_accuracy_ci": [
+    0.9665,
+    0.9801
+  ],
+  "macro_f1": 0.9283,
+  "macro_f1_ci": [
+    0.8938,
+    0.951
+  ],
+  "baselines": {
+    "chance_balanced_accuracy": 0.1667,
+    "majority_class": "CT",
+    "majority_accuracy": 0.3955
+  },
+  "per_class": {
+    "Angiography": {
+      "precision": 0.6761,
+      "recall": 0.9796,
+      "f1": 0.8,
+      "support": 98,
+      "n_train": 1263
+    },
+    "CT": {
+      "precision": 0.9974,
+      "recall": 0.9532,
+      "f1": 0.9748,
+      "support": 791,
+      "n_train": 6998
+    },
+    "MRI": {
+      "precision": 0.901,
+      "recall": 0.9891,
+      "f1": 0.943,
+      "support": 276,
+      "n_train": 3299
+    },
+    "PET": {
+      "precision": 0.8182,
+      "recall": 1.0,
+      "f1": 0.9,
+      "support": 9,
+      "n_train": 113
+    },
+    "Ultrasound": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 283,
+      "n_train": 2746
+    },
+    "X-ray": {
+      "precision": 0.9881,
+      "recall": 0.919,
+      "f1": 0.9523,
+      "support": 543,
+      "n_train": 5581
+    }
+  },
+  "top_confusions": [
+    {
+      "true": "X-ray",
+      "predicted": "Angiography",
+      "count": 43
+    },
+    {
+      "true": "CT",
+      "predicted": "MRI",
+      "count": 30
+    },
+    {
+      "true": "CT",
+      "predicted": "Angiography",
+      "count": 3
+    },
+    {
+      "true": "CT",
+      "predicted": "X-ray",
+      "count": 3
+    },
+    {
+      "true": "Angiography",
+      "predicted": "X-ray",
+      "count": 2
+    },
+    {
+      "true": "MRI",
+      "predicted": "CT",
+      "count": 2
+    },
+    {
+      "true": "CT",
+      "predicted": "PET",
+      "count": 1
+    },
+    {
+      "true": "MRI",
+      "predicted": "X-ray",
+      "count": 1
+    }
+  ],
+  "calibration_ece": 0.008327,
+  "selective": {
+    "rows": [
+      {
+        "target_coverage": 1.0,
+        "threshold_from_val": 0.0,
+        "coverage": 1.0,
+        "accuracy_kept": 0.957,
+        "n_sent_to_review": 0
+      },
+      {
+        "target_coverage": 0.95,
+        "threshold_from_val": 0.6951,
+        "coverage": 0.95,
+        "accuracy_kept": 0.9726,
+        "n_sent_to_review": 100
+      },
+      {
+        "target_coverage": 0.9,
+        "threshold_from_val": 0.8482,
+        "coverage": 0.9,
+        "accuracy_kept": 0.9806,
+        "n_sent_to_review": 200
+      },
+      {
+        "target_coverage": 0.8,
+        "threshold_from_val": 0.9488,
+        "coverage": 0.8,
+        "accuracy_kept": 0.9862,
+        "n_sent_to_review": 400
+      }
+    ],
+    "note": "threshold chosen on val = the evaluated split (descriptive only)"
+  },
+  "selective_oracle": [
+    {
+      "coverage": 1.0,
+      "accuracy": 0.957,
+      "confidence_threshold": 0.3414
+    },
+    {
+      "coverage": 0.95,
+      "accuracy": 0.9726,
+      "confidence_threshold": 0.6954
+    },
+    {
+      "coverage": 0.9,
+      "accuracy": 0.9806,
+      "confidence_threshold": 0.8482
+    },
+    {
+      "coverage": 0.8,
+      "accuracy": 0.9862,
+      "confidence_threshold": 0.9489
+    }
+  ],
+  "seconds": 7.5,
+  "vs_reference": {
+    "reference": "outputs/generated_report_2_rocov2/cls_pix_logreg_bal",
+    "balanced_accuracy_diff": 0.3449,
+    "balanced_accuracy_diff_ci": [
+      0.3224,
+      0.368
+    ],
+    "macro_f1_diff": 0.4394,
+    "macro_f1_diff_ci": [
+      0.4024,
+      0.479
+    ]
+  }
+}

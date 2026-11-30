@@ -1,0 +1,3 @@
+  using cached /Users/amyfliu/projects/BIOS774/bios774_p04/outputs/_cache/rocov2/image__biomedclip.npz
+image [biomedclip] -> 24000 x 512  (0.6s)  outputs/generated_report_2_rocov2/features/image__biomedclip.npz
+  - frozen BiomedCLIP image encoder (512-d, shared space with its text encoder)

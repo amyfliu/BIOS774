@@ -1,0 +1,7 @@
+{
+  "modality": "text",
+  "groups": "label",
+  "n_groups": 6,
+  "skipped_small_groups": {},
+  "method": "smoothed log-odds of word presence"
+}
