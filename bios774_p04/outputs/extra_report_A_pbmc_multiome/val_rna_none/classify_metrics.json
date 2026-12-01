@@ -1,0 +1,210 @@
+{
+  "label": "label",
+  "inputs": [
+    "rna:log1p_hvg2000_pca50"
+  ],
+  "description": "rna",
+  "model": "logreg",
+  "class_weight": "none",
+  "split": "val",
+  "n_train": 7285,
+  "n_eval": 1560,
+  "selection_metric": "balanced_accuracy",
+  "selection_val_scores": {
+    "0.01": 0.7621,
+    "0.1": 0.956,
+    "1.0": 0.9631,
+    "10.0": 0.9631
+  },
+  "chosen_hyperparameter": 10.0,
+  "accuracy": 0.9763,
+  "accuracy_ci": [
+    0.9679,
+    0.9833
+  ],
+  "balanced_accuracy": 0.9631,
+  "balanced_accuracy_ci": [
+    0.9401,
+    0.9807
+  ],
+  "macro_f1": 0.9651,
+  "macro_f1_ci": [
+    0.8324,
+    0.9785
+  ],
+  "baselines": {
+    "chance_balanced_accuracy": 0.125,
+    "majority_class": "T cells",
+    "majority_accuracy": 0.6
+  },
+  "per_class": {
+    "B cells": {
+      "precision": 0.9881,
+      "recall": 1.0,
+      "f1": 0.994,
+      "support": 83,
+      "n_train": 389
+    },
+    "DC": {
+      "precision": 0.9048,
+      "recall": 0.9048,
+      "f1": 0.9048,
+      "support": 21,
+      "n_train": 101
+    },
+    "ILC": {
+      "precision": 0.8795,
+      "recall": 0.8295,
+      "f1": 0.8538,
+      "support": 88,
+      "n_train": 410
+    },
+    "Megakaryocyte precursor": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 2,
+      "n_train": 11
+    },
+    "Monocytes": {
+      "precision": 0.9856,
+      "recall": 0.9856,
+      "f1": 0.9856,
+      "support": 417,
+      "n_train": 1946
+    },
+    "Plasma cells": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 6,
+      "n_train": 27
+    },
+    "T cells": {
+      "precision": 0.9809,
+      "recall": 0.985,
+      "f1": 0.9829,
+      "support": 936,
+      "n_train": 4367
+    },
+    "pDC": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 7,
+      "n_train": 34
+    }
+  },
+  "top_confusions": [
+    {
+      "true": "ILC",
+      "predicted": "T cells",
+      "count": 15
+    },
+    {
+      "true": "T cells",
+      "predicted": "ILC",
+      "count": 8
+    },
+    {
+      "true": "T cells",
+      "predicted": "Monocytes",
+      "count": 4
+    },
+    {
+      "true": "Monocytes",
+      "predicted": "T cells",
+      "count": 3
+    },
+    {
+      "true": "DC",
+      "predicted": "Monocytes",
+      "count": 2
+    },
+    {
+      "true": "Monocytes",
+      "predicted": "ILC",
+      "count": 2
+    },
+    {
+      "true": "Monocytes",
+      "predicted": "DC",
+      "count": 1
+    },
+    {
+      "true": "T cells",
+      "predicted": "B cells",
+      "count": 1
+    }
+  ],
+  "calibration_ece": 0.008226,
+  "selective": {
+    "rows": [
+      {
+        "target_coverage": 1.0,
+        "threshold_from_val": 0.0,
+        "coverage": 1.0,
+        "accuracy_kept": 0.9763,
+        "n_sent_to_review": 0
+      },
+      {
+        "target_coverage": 0.95,
+        "threshold_from_val": 0.9096,
+        "coverage": 0.95,
+        "accuracy_kept": 0.9912,
+        "n_sent_to_review": 78
+      },
+      {
+        "target_coverage": 0.9,
+        "threshold_from_val": 0.9762,
+        "coverage": 0.9,
+        "accuracy_kept": 0.995,
+        "n_sent_to_review": 156
+      },
+      {
+        "target_coverage": 0.8,
+        "threshold_from_val": 0.9935,
+        "coverage": 0.8,
+        "accuracy_kept": 0.9984,
+        "n_sent_to_review": 312
+      }
+    ],
+    "note": "threshold chosen on val = the evaluated split (descriptive only)"
+  },
+  "selective_oracle": [
+    {
+      "coverage": 1.0,
+      "accuracy": 0.9763,
+      "confidence_threshold": 0.3971
+    },
+    {
+      "coverage": 0.95,
+      "accuracy": 0.9912,
+      "confidence_threshold": 0.9097
+    },
+    {
+      "coverage": 0.9,
+      "accuracy": 0.995,
+      "confidence_threshold": 0.9763
+    },
+    {
+      "coverage": 0.8,
+      "accuracy": 0.9984,
+      "confidence_threshold": 0.9935
+    }
+  ],
+  "seconds": 1.0,
+  "vs_reference": {
+    "reference": "outputs/extra_report_A_pbmc_multiome/val_rna_bal",
+    "balanced_accuracy_diff": -0.01948,
+    "balanced_accuracy_diff_ci": [
+      -0.04187,
+      -0.004129
+    ],
+    "macro_f1_diff": 0.05473,
+    "macro_f1_diff_ci": [
+      0.002317,
+      0.1019
+    ]
+  }
+}

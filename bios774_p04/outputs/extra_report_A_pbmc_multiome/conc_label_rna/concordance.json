@@ -1,0 +1,81 @@
+{
+  "a": "label",
+  "b": "outputs/extra_report_A_pbmc_multiome/rna_clusters/clusters.csv:res_0.8",
+  "names": [
+    "Reference label",
+    "RNA clusters"
+  ],
+  "ari": 0.3418,
+  "nmi": 0.6059,
+  "groups_a": [
+    {
+      "group": "B cells",
+      "size": 555,
+      "best_match": "c6",
+      "jaccard": 0.9875,
+      "fraction_in_best_match": 0.9982,
+      "status": "supported"
+    },
+    {
+      "group": "DC",
+      "size": 143,
+      "best_match": "c9",
+      "jaccard": 0.3902,
+      "fraction_in_best_match": 0.7832,
+      "status": "partial"
+    },
+    {
+      "group": "ILC",
+      "size": 586,
+      "best_match": "c7",
+      "jaccard": 0.7016,
+      "fraction_in_best_match": 0.7304,
+      "status": "supported"
+    },
+    {
+      "group": "Megakaryocyte precursor",
+      "size": 15,
+      "best_match": "c9",
+      "jaccard": 0.05039,
+      "fraction_in_best_match": 0.8667,
+      "status": "not supported"
+    },
+    {
+      "group": "Monocytes",
+      "size": 2780,
+      "best_match": "c0",
+      "jaccard": 0.8202,
+      "fraction_in_best_match": 0.8306,
+      "status": "supported"
+    },
+    {
+      "group": "Plasma cells",
+      "size": 39,
+      "best_match": "c10",
+      "jaccard": 0.8667,
+      "fraction_in_best_match": 1.0,
+      "status": "supported"
+    },
+    {
+      "group": "T cells",
+      "size": 6239,
+      "best_match": "c1",
+      "jaccard": 0.3443,
+      "fraction_in_best_match": 0.3444,
+      "status": "partial"
+    },
+    {
+      "group": "pDC",
+      "size": 48,
+      "best_match": "c9",
+      "jaccard": 0.1875,
+      "fraction_in_best_match": 1.0,
+      "status": "not supported"
+    }
+  ],
+  "summary": {
+    "supported": 4,
+    "partial": 2,
+    "not supported": 2
+  }
+}

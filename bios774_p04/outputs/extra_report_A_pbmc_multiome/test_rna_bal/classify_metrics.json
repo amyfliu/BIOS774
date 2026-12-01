@@ -1,0 +1,197 @@
+{
+  "label": "label",
+  "inputs": [
+    "rna:log1p_hvg2000_pca50"
+  ],
+  "description": "rna",
+  "model": "logreg",
+  "class_weight": "balanced",
+  "split": "test",
+  "n_train": 7285,
+  "n_eval": 1560,
+  "selection_metric": "balanced_accuracy",
+  "selection_val_scores": {
+    "0.01": 0.9809,
+    "0.1": 0.9826,
+    "1.0": 0.9778,
+    "10.0": 0.9775
+  },
+  "chosen_hyperparameter": 0.1,
+  "accuracy": 0.9577,
+  "accuracy_ci": [
+    0.9468,
+    0.9673
+  ],
+  "balanced_accuracy": 0.9757,
+  "balanced_accuracy_ci": [
+    0.9596,
+    0.9868
+  ],
+  "macro_f1": 0.8873,
+  "macro_f1_ci": [
+    0.8081,
+    0.9404
+  ],
+  "baselines": {
+    "chance_balanced_accuracy": 0.125,
+    "majority_class": "T cells",
+    "majority_accuracy": 0.6
+  },
+  "per_class": {
+    "B cells": {
+      "precision": 0.988,
+      "recall": 0.988,
+      "f1": 0.988,
+      "support": 83,
+      "n_train": 389
+    },
+    "DC": {
+      "precision": 0.7143,
+      "recall": 0.9524,
+      "f1": 0.8163,
+      "support": 21,
+      "n_train": 101
+    },
+    "ILC": {
+      "precision": 0.6484,
+      "recall": 0.9432,
+      "f1": 0.7685,
+      "support": 88,
+      "n_train": 410
+    },
+    "Megakaryocyte precursor": {
+      "precision": 0.4,
+      "recall": 1.0,
+      "f1": 0.5714,
+      "support": 2,
+      "n_train": 11
+    },
+    "Monocytes": {
+      "precision": 0.9951,
+      "recall": 0.9736,
+      "f1": 0.9842,
+      "support": 417,
+      "n_train": 1946
+    },
+    "Plasma cells": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 6,
+      "n_train": 27
+    },
+    "T cells": {
+      "precision": 0.9922,
+      "recall": 0.9487,
+      "f1": 0.97,
+      "support": 936,
+      "n_train": 4367
+    },
+    "pDC": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 7,
+      "n_train": 34
+    }
+  },
+  "top_confusions": [
+    {
+      "true": "T cells",
+      "predicted": "ILC",
+      "count": 43
+    },
+    {
+      "true": "Monocytes",
+      "predicted": "DC",
+      "count": 7
+    },
+    {
+      "true": "ILC",
+      "predicted": "T cells",
+      "count": 4
+    },
+    {
+      "true": "T cells",
+      "predicted": "Megakaryocyte precursor",
+      "count": 3
+    },
+    {
+      "true": "Monocytes",
+      "predicted": "ILC",
+      "count": 2
+    },
+    {
+      "true": "Monocytes",
+      "predicted": "T cells",
+      "count": 2
+    },
+    {
+      "true": "B cells",
+      "predicted": "Monocytes",
+      "count": 1
+    },
+    {
+      "true": "DC",
+      "predicted": "T cells",
+      "count": 1
+    }
+  ],
+  "calibration_ece": 0.01874,
+  "selective": {
+    "rows": [
+      {
+        "target_coverage": 1.0,
+        "threshold_from_val": 0.0,
+        "coverage": 1.0,
+        "accuracy_kept": 0.9577,
+        "n_sent_to_review": 0
+      },
+      {
+        "target_coverage": 0.95,
+        "threshold_from_val": 0.7101,
+        "coverage": 0.9436,
+        "accuracy_kept": 0.9769,
+        "n_sent_to_review": 88
+      },
+      {
+        "target_coverage": 0.9,
+        "threshold_from_val": 0.8327,
+        "coverage": 0.8968,
+        "accuracy_kept": 0.985,
+        "n_sent_to_review": 161
+      },
+      {
+        "target_coverage": 0.8,
+        "threshold_from_val": 0.923,
+        "coverage": 0.7987,
+        "accuracy_kept": 0.992,
+        "n_sent_to_review": 314
+      }
+    ],
+    "note": "threshold chosen on val, applied unchanged"
+  },
+  "selective_oracle": [
+    {
+      "coverage": 1.0,
+      "accuracy": 0.9577,
+      "confidence_threshold": 0.459
+    },
+    {
+      "coverage": 0.95,
+      "accuracy": 0.9757,
+      "confidence_threshold": 0.6815
+    },
+    {
+      "coverage": 0.9,
+      "accuracy": 0.9843,
+      "confidence_threshold": 0.8252
+    },
+    {
+      "coverage": 0.8,
+      "accuracy": 0.992,
+      "confidence_threshold": 0.9224
+    }
+  ],
+  "seconds": 1.0
+}

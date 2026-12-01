@@ -1,0 +1,81 @@
+{
+  "a": "label",
+  "b": "outputs/extra_report_A_pbmc_multiome/atac_clusters/clusters.csv:res_0.8",
+  "names": [
+    "Reference label",
+    "ATAC clusters"
+  ],
+  "ari": 0.2466,
+  "nmi": 0.5404,
+  "groups_a": [
+    {
+      "group": "B cells",
+      "size": 555,
+      "best_match": "c8",
+      "jaccard": 0.9499,
+      "fraction_in_best_match": 0.9568,
+      "status": "supported"
+    },
+    {
+      "group": "DC",
+      "size": 143,
+      "best_match": "c11",
+      "jaccard": 0.7485,
+      "fraction_in_best_match": 0.8951,
+      "status": "supported"
+    },
+    {
+      "group": "ILC",
+      "size": 586,
+      "best_match": "c7",
+      "jaccard": 0.739,
+      "fraction_in_best_match": 0.9181,
+      "status": "supported"
+    },
+    {
+      "group": "Megakaryocyte precursor",
+      "size": 15,
+      "best_match": "c2",
+      "jaccard": 0.01047,
+      "fraction_in_best_match": 1.0,
+      "status": "not supported"
+    },
+    {
+      "group": "Monocytes",
+      "size": 2780,
+      "best_match": "c0",
+      "jaccard": 0.5776,
+      "fraction_in_best_match": 0.5853,
+      "status": "supported"
+    },
+    {
+      "group": "Plasma cells",
+      "size": 39,
+      "best_match": "c14",
+      "jaccard": 1.0,
+      "fraction_in_best_match": 1.0,
+      "status": "supported"
+    },
+    {
+      "group": "T cells",
+      "size": 6239,
+      "best_match": "c1",
+      "jaccard": 0.2404,
+      "fraction_in_best_match": 0.2415,
+      "status": "partial"
+    },
+    {
+      "group": "pDC",
+      "size": 48,
+      "best_match": "c13",
+      "jaccard": 0.9216,
+      "fraction_in_best_match": 0.9792,
+      "status": "supported"
+    }
+  ],
+  "summary": {
+    "supported": 6,
+    "partial": 1,
+    "not supported": 1
+  }
+}

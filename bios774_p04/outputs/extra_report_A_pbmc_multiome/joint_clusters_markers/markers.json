@@ -1,0 +1,7 @@
+{
+  "modality": "rna",
+  "groups": "outputs/extra_report_A_pbmc_multiome/joint_clusters/clusters.csv:res_0.8",
+  "n_groups": 12,
+  "skipped_small_groups": {},
+  "method": "wilcoxon one-vs-rest (scanpy)"
+}
